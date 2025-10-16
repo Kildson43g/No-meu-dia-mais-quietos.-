@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos meus dias mais quietos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #1b1b1b, #000);
+      color: #f7f7f7;
+      font-family: "Georgia", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #ff9fbd;
+      margin-top: 30px;
+      animation: fadeIn 2s ease forwards;
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      font-weight: normal;
+      color: #d8d8d8;
+      margin-bottom: 30px;
+      animation: fadeIn 2s ease forwards 1s;
+    }
+
+    .poema {
+      max-width: 650px;
+      font-size: 1.1em;
+      line-height: 1.8;
+      padding: 20px;
+      margin-bottom: 20px;
+      min-height: 420px;
+      white-space: pre-line;
+      animation: fadeInUp 2s ease forwards 2s;
+    }
+
+    button {
+      background: #ff9fbd;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1em;
+      transition: all 0.3s;
+      box-shadow: 0 0 10px rgba(255, 159, 189, 0.5);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffbcd3;
+    }
+
+    .assinatura {
+      margin-top: 25px;
+      font-style: italic;
+      color: #ff9fbd;
+      animation: fadeIn 2s ease forwards 3s;
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff9fbd;
+      font-size: 20px;
+      animation: float 8s linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2023/05/05/audio_24a60e08c3.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Nos meus dias mais quietos</h1>
+  <h3>Para Pyetra 💖</h3>
+
+  <div class="poema" id="poema"></div>
+
+  <button onclick="reiniciarTexto()">Ver de novo 💫</button>
+
+  <div class="assinatura">— Zidane 💌</div>
+
+  <script>
+    const texto = `
+Tem dias em que o silêncio pesa, e tudo parece igual demais.
+Mas aí eu lembro de ti — do jeito leve que tu falas, do teu sorriso que acalma até o caos.
+É engraçado… nunca acreditei que alguém pudesse mudar o tom dos meus dias. Mas tu fez isso, sem perceber.
+
+Há algo na tua presença que me traz paz,
+uma calma que não vem do mundo lá fora,
+mas que surge dentro de mim, só de pensar em ti.
+E mesmo nos dias em que tudo parece distante,
+saber que tu existes já muda o jeito que o dia termina.
+
+Eu nunca tive uma cor favorita… até ver teus olhos.
+A partir daquele instante, se me perguntarem,
+digo: é a cor de quando tu me olhas.
+
+Talvez sejamos jovens demais para dizer “para sempre”…
+mas se você estiver pronto para ficar,
+passarei minha vida inteira amando você
+com todo meu coração, minha lealdade e cada pedaço de mim.
+
+Não sei se isso é amor, destino ou só o tempo brincando comigo.
+Mas sei que contigo, até o silêncio tem sentido.
+E se um dia eu te disser que gosto de ti,
+é porque já imaginei mil vezes como seria te perder…
+e percebi que não quero isso pra mim.
+
+E mesmo que tudo ao redor mude,
+mesmo que os dias se repitam ou que o mundo tente nos separar,
+meu sentimento por ti permanecerá firme,
+como se o próprio tempo tivesse se curvado a essa certeza:
+tu és a paz e o caos que escolhi querer sempre ao meu lado.
+`;
+
+    const poema = document.getElementById("poema");
+    let i = 0;
+
+    function digitar() {
+      if (i < texto.length) {
+        poema.textContent += texto.charAt(i);
+        i++;
+        setTimeout(digitar, 45);
+      }
+    }
+
+    function reiniciarTexto() {
+      poema.textContent = "";
+      i = 0;
+      digitar();
+    }
+
+    digitar();
+
+    // corações flutuando
+    const createHeart = () => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "♥";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    };
+
+    setInterval(createHeart, 700);
+  </script>
+</body>
+</html>
